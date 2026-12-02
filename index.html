@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <title>Onde Parei - Paginação</title>
+</head>
+<body data-genero="misterio" data-tipo="novel">
+    <main class="card">
+        <header>
+            <p class="rotulo">📖 Leitura Atual</p>
+            <h1 id="titulo">Yōkoso Jitsuryoku</h1>
+            <p class="subtitulo" id="subtitulo">Classroom of the Elite · 2° Ano · Vol 3</p>
+        </header>
+
+        <figure class="capa">
+            <img id="capa" src="" alt="Capa da leitura atual" title="Capa da Leitura Atual">
+        </figure>
+
+        <section class="pagina">
+            <p class="rotulo">🔖 Página</p>
+            <div class="contador">
+                <button type="button" id="menos" class="passo" aria-label="Voltar uma página">−</button>
+                <input id="pagina" class="numero" type="number" min="0" inputmode="numeric" aria-label="Página atual" title="Clique para editar a página">
+                <button type="button" id="mais" class="passo" aria-label="Avançar uma página">+</button>
+            </div>
+        </section>
+
+        <section class="arquivos">
+            <nav class="botoes">
+                <a class="botao" id="ler">📖 Iniciar leitura</a>
+            </nav>
+            <p class="dica">Abre no CDisplayEx (CBZ/CBR) ou, se não houver, no PDF.</p>
+            <p class="aviso" id="aviso" role="status" hidden></p>
+        </section>
+
+        <div class="botoes">
+            <button type="button" id="escolher" class="botao secundario">📂 Escolher arquivo</button>
+            <button type="button" id="editar" class="botao secundario">✏️ Editar leitura</button>
+        </div>
+    </main>
+
+    <!-- Edição da leitura -->
+    <dialog id="dlg-editar">
+        <form id="form-editar" method="dialog">
+            <h2>✏️ Editar leitura</h2>
+
+            <label>Título
+                <input id="f-titulo" type="text" required>
+            </label>
+            <label>Subtítulo (série, ano, volume)
+                <input id="f-subtitulo" type="text">
+            </label>
+            <label>Página
+                <input id="f-pagina" type="number" min="0">
+            </label>
+
+            <div class="linha">
+                <label>Gênero
+                    <select id="f-genero">
+                        <optgroup label="Neutros">
+                            <option value="padrao">Padrão</option>
+                            <option value="acao">Ação</option>
+                            <option value="aventura">Aventura</option>
+                            <option value="romance">Romance</option>
+                            <option value="fantasia">Fantasia</option>
+                            <option value="ficcao">Ficção</option>
+                            <option value="misterio">Mistério / Drama</option>
+                            <option value="terror">Terror</option>
+                            <option value="comedia">Comédia</option>
+                            <option value="slice">Slice of life</option>
+                            <option value="noir">Noir / Policial</option>
+                            <option value="super">Super-heróis</option>
+                            <option value="scifi">Sci-fi suave</option>
+                            <option value="historico">Histórico / Época</option>
+                            <option value="faroeste">Faroeste</option>
+                            <option value="kaiju">Kaiju / Monstros</option>
+                            <option value="escolar">Escolar / Juvenil</option>
+                            <option value="esporte">Esporte</option>
+                            <option value="sumie">Samurai / Oriental</option>
+                            <option value="gelo">Gelo / Inverno</option>
+                            <option value="lavanda">Lavanda / Delicado</option>
+                            <option value="nanquim">Nanquim (azul-acinzentado)</option>
+                            <option value="pessego">Pêssego</option>
+                            <option value="areia">Areia / Deserto</option>
+                        </optgroup>
+                        <optgroup label="Vivos">
+                            <option value="classico">Clássico (vinho)</option>
+                            <option value="oceano">Oceano (azul)</option>
+                            <option value="floresta">Floresta (verde)</option>
+                            <option value="mistico">Místico (roxo)</option>
+                            <option value="inferno">Inferno (laranja)</option>
+                            <option value="rosa">Rosa (romance / pop)</option>
+                            <option value="dourado">Dourado (aventura / época)</option>
+                            <option value="cyber">Cyber (sci-fi)</option>
+                            <option value="noite">Noite (suspense)</option>
+                            <option value="sangue">Sangue (terror / ação)</option>
+                            <option value="aurora">Aurora (fantasia)</option>
+                            <option value="esmeralda">Esmeralda (verde + coral)</option>
+                            <option value="limao">Limão (verde + lilás)</option>
+                            <option value="rubi">Rubi (vermelho + dourado)</option>
+                        </optgroup>
+                        <optgroup label="Punk e retrô-futuro">
+                            <option value="cyberpunk">Cyberpunk</option>
+                            <option value="steampunk">Steampunk</option>
+                            <option value="dieselpunk">Dieselpunk</option>
+                            <option value="solarpunk">Solarpunk</option>
+                            <option value="atompunk">Atompunk</option>
+                            <option value="biopunk">Biopunk</option>
+                            <option value="vaporwave">Vaporwave</option>
+                            <option value="gotico">Gótico</option>
+                        </optgroup>
+                    </select>
+                </label>
+                <label>Tipo
+                    <select id="f-tipo">
+                        <option value="novel">Novel</option>
+                        <option value="hq">HQ / Mangá</option>
+                    </select>
+                </label>
+            </div>
+
+            <label>Capa (caminho da imagem)
+                <input id="f-capa" type="text">
+            </label>
+            <label>PDF (caminho, usado se não houver CBZ/CBR)
+                <input id="f-pdf" type="text">
+            </label>
+            <label>CBZ (caminho relativo ou completo, ex.: D:\Leituras\vol3.cbz)
+                <input id="f-cbz" type="text">
+            </label>
+            <label>CBR (caminho relativo ou completo)
+                <input id="f-cbr" type="text">
+            </label>
+
+            <div class="botoes">
+                <button type="submit" class="botao">💾 Salvar</button>
+                <button type="button" class="botao secundario" id="cancelar">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="leitura.js"></script>
+</body>
+</html>

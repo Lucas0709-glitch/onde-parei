@@ -1,0 +1,720 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   TEMA NEUTRO PARA LEITURAS
+   Base neutra (claro/escuro automático) + cor de destaque
+   por gênero. Troque no <body>:
+     data-genero = nomes das seções abaixo (neutros: padrao, acao, ... /
+                   vivos: classico, oceano, ...)
+     data-tipo="novel | hq"   (ajusta só o formato da capa)
+   ========================================================== */
+
+/* ---------- Base (modo claro) ---------- */
+:root {
+    --bg: #EFECE6;
+    --bg-2: #E2DED6;
+    --surface: #FAF8F4;
+    --borda: #CFCAC0;
+    --texto: #2B2927;
+    --texto-suave: #6B665E;
+
+    /* destaque padrão (grafite neutro) */
+    --destaque: #55606B;
+    --destaque-texto: #FFFFFF;
+
+    --sombra: 0 8px 24px rgba(40, 35, 30, 0.12);
+    --raio: 16px;
+}
+
+/* ---------- Base (modo escuro automático) ---------- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1B1A19;
+        --bg-2: #262422;
+        --surface: #2D2B29;
+        --borda: #433F3B;
+        --texto: #ECE8E1;
+        --texto-suave: #A29C92;
+        --sombra: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+}
+
+/* ---------- Destaques por gênero (claro) ---------- */
+body[data-genero="padrao"]   { --destaque: #55606B; }  /* grafite */
+body[data-genero="acao"]     { --destaque: #A5513A; }  /* terracota */
+body[data-genero="aventura"] { --destaque: #8A6D3B; }  /* caramelo */
+body[data-genero="romance"]  { --destaque: #A86072; }  /* rosa queimado */
+body[data-genero="fantasia"] { --destaque: #5E7A5E; }  /* sálvia */
+body[data-genero="ficcao"]   { --destaque: #4A6A85; }  /* azul ardósia */
+body[data-genero="misterio"] { --destaque: #5C5F8F; }  /* índigo suave */
+body[data-genero="terror"]   { --destaque: #7A4660; }  /* ameixa */
+body[data-genero="comedia"]  { --destaque: #B08429; }  /* mostarda */
+body[data-genero="slice"]    { --destaque: #4F8077; }  /* verde-água */
+body[data-genero="sumie"]     { --destaque: #8C3A36; }  /* vermelho nanquim */
+body[data-genero="gelo"]      { --destaque: #6A8CA0; }  /* azul-gelo */
+body[data-genero="noir"]        { --destaque: #4A4D55; }  /* cinza-carvão */
+body[data-genero="super"]       { --destaque: #3A4F8A; }  /* azul marinho */
+body[data-genero="scifi"]       { --destaque: #7B5EA7; }  /* violeta */
+body[data-genero="historico"]   { --destaque: #8B6B4A; }  /* sépia */
+body[data-genero="faroeste"]    { --destaque: #9A5B2E; }  /* ferrugem */
+body[data-genero="kaiju"]       { --destaque: #667A3A; }  /* verde-oliva */
+body[data-genero="escolar"]     { --destaque: #4F86B5; }  /* azul céu */
+body[data-genero="esporte"]     { --destaque: #C06A2B; }  /* laranja âmbar */
+body[data-genero="nanquim"]     { --destaque: #3F4B5E; }  /* azul nanquim */
+body[data-genero="pessego"]     { --destaque: #C27B5A; }  /* pêssego */
+body[data-genero="lavanda"]     { --destaque: #8A7FB0; }  /* lavanda */
+body[data-genero="areia"]       { --destaque: #A08A5B; }  /* areia */
+
+/* ---------- Destaques por gênero (escuro: mais claros) ---------- */
+@media (prefers-color-scheme: dark) {
+    body[data-genero="padrao"]   { --destaque: #8FA0B0; --destaque-texto: #1B1A19; }
+    body[data-genero="acao"]     { --destaque: #D98466; --destaque-texto: #1B1A19; }
+    body[data-genero="aventura"] { --destaque: #CDA866; --destaque-texto: #1B1A19; }
+    body[data-genero="romance"]  { --destaque: #D48FA1; --destaque-texto: #1B1A19; }
+    body[data-genero="fantasia"] { --destaque: #8FB48F; --destaque-texto: #1B1A19; }
+    body[data-genero="ficcao"]   { --destaque: #86AACB; --destaque-texto: #1B1A19; }
+    body[data-genero="misterio"] { --destaque: #9A9DD0; --destaque-texto: #1B1A19; }
+    body[data-genero="terror"]   { --destaque: #BE86A2; --destaque-texto: #1B1A19; }
+    body[data-genero="comedia"]  { --destaque: #E0B65A; --destaque-texto: #1B1A19; }
+    body[data-genero="slice"]    { --destaque: #86BDB2; --destaque-texto: #1B1A19; }
+    body[data-genero="sumie"]     { --destaque: #D98B85; --destaque-texto: #1B1A19; }
+    body[data-genero="gelo"]      { --destaque: #A9CADB; --destaque-texto: #1B1A19; }
+    body[data-genero="noir"]        { --destaque: #A9AEBB; --destaque-texto: #1B1A19; }
+    body[data-genero="super"]       { --destaque: #8DA2DC; --destaque-texto: #1B1A19; }
+    body[data-genero="scifi"]       { --destaque: #B79CE0; --destaque-texto: #1B1A19; }
+    body[data-genero="historico"]   { --destaque: #C7A582; --destaque-texto: #1B1A19; }
+    body[data-genero="faroeste"]    { --destaque: #D49A66; --destaque-texto: #1B1A19; }
+    body[data-genero="kaiju"]       { --destaque: #B2C26E; --destaque-texto: #1B1A19; }
+    body[data-genero="escolar"]     { --destaque: #92BCE0; --destaque-texto: #1B1A19; }
+    body[data-genero="esporte"]     { --destaque: #E49A5E; --destaque-texto: #1B1A19; }
+    body[data-genero="nanquim"]     { --destaque: #9DB0C8; --destaque-texto: #1B1A19; }
+    body[data-genero="pessego"]     { --destaque: #E7A98B; --destaque-texto: #1B1A19; }
+    body[data-genero="lavanda"]     { --destaque: #BBB2DB; --destaque-texto: #1B1A19; }
+    body[data-genero="areia"]       { --destaque: #D4C08E; --destaque-texto: #1B1A19; }
+}
+
+/* ---------- Reset e página ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+    color: var(--texto);
+    background: var(--fundo, linear-gradient(160deg, var(--bg), var(--bg-2)));
+    background-attachment: fixed;
+}
+
+/* ---------- Cartão ---------- */
+.card {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    background: var(--card-fundo, var(--surface));
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--destaque);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+/* ---------- Textos ---------- */
+.rotulo {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+h1 {
+    margin-top: 6px;
+    font-size: 1.6rem;
+    color: var(--texto);
+}
+
+.subtitulo {
+    margin-top: 6px;
+    color: var(--destaque);
+    font-weight: bold;
+}
+
+.numero {
+    font-size: 2.6rem;
+    font-weight: bold;
+    color: var(--destaque);
+}
+
+/* ---------- Capa ---------- */
+.capa img {
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
+    object-fit: cover;
+}
+
+/* novel: capa mais estreita / HQ: proporção de revista */
+body[data-tipo="novel"] .capa img { aspect-ratio: 2 / 3; max-height: 380px; }
+body[data-tipo="hq"] .capa img    { aspect-ratio: 13 / 20; max-height: 420px; }
+
+/* ---------- Botões ---------- */
+.botoes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.botao {
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--destaque-texto);
+    background: var(--destaque);
+    border: 1px solid transparent;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.botao:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.botao:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 3px;
+}
+
+.dica {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+}
+
+/* ==========================================================
+   EXTRAS: tema clássico, página editável, edição e leitor
+   ========================================================== */
+
+[hidden] { display: none !important; }
+
+/* ==========================================================
+   TEMAS VIVOS (estilo do "clássico": degradê forte + destaque
+   contrastante). Valem no modo claro e no escuro.
+   Para criar o seu: copie um bloco, troque o nome e as cores.
+   ========================================================== */
+
+/* classico: vinho + turquesa (o original) */
+body[data-genero="classico"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #CC5B52, #660800, #330D0A, #000000);
+    --bg: #330D0A;
+    --bg-2: #000000;
+    --surface: #1A0605;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #660800;
+    --texto: #FFFFFF;
+    --texto-suave: #CC5B52;
+    --destaque: rgb(79, 212, 201);
+    --destaque-texto: #330D0A;
+}
+
+/* oceano: azul profundo + âmbar */
+body[data-genero="oceano"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #4FA3D9, #0B4F8A, #06213D, #000000);
+    --bg: #06213D;
+    --bg-2: #000000;
+    --surface: #071A30;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #0B4F8A;
+    --texto: #FFFFFF;
+    --texto-suave: #7DBBE8;
+    --destaque: #FFB84D;
+    --destaque-texto: #06213D;
+}
+
+/* floresta: verde intenso + dourado */
+body[data-genero="floresta"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #5DBB6E, #17692F, #0A2E14, #000000);
+    --bg: #0A2E14;
+    --bg-2: #000000;
+    --surface: #07200E;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #17692F;
+    --texto: #FFFFFF;
+    --texto-suave: #8FD99C;
+    --destaque: #F2D16B;
+    --destaque-texto: #0A2E14;
+}
+
+/* mistico: roxo vibrante + menta */
+body[data-genero="mistico"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #B07CE0, #5B2A9A, #230F40, #000000);
+    --bg: #230F40;
+    --bg-2: #000000;
+    --surface: #190A2E;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #5B2A9A;
+    --texto: #FFFFFF;
+    --texto-suave: #C9A6F0;
+    --destaque: #7DF0C8;
+    --destaque-texto: #230F40;
+}
+
+/* inferno: laranja em brasa + ciano */
+body[data-genero="inferno"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #FF8A3D, #B8410A, #3F1604, #000000);
+    --bg: #3F1604;
+    --bg-2: #000000;
+    --surface: #2A0E03;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #B8410A;
+    --texto: #FFFFFF;
+    --texto-suave: #FFAA70;
+    --destaque: #6BD6FF;
+    --destaque-texto: #3F1604;
+}
+
+/* rosa: rosa intenso + menta */
+body[data-genero="rosa"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #F472B6, #A21E6B, #3B0A2A, #000000);
+    --bg: #3B0A2A;
+    --bg-2: #000000;
+    --surface: #28061C;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #A21E6B;
+    --texto: #FFFFFF;
+    --texto-suave: #F7A1CF;
+    --destaque: #A8F0D8;
+    --destaque-texto: #3B0A2A;
+}
+
+/* dourado: ouro antigo + turquesa */
+body[data-genero="dourado"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #E0B94F, #8A5A00, #2E1D00, #000000);
+    --bg: #2E1D00;
+    --bg-2: #000000;
+    --surface: #1F1300;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #8A5A00;
+    --texto: #FFFFFF;
+    --texto-suave: #E8CD83;
+    --destaque: #5CE1E6;
+    --destaque-texto: #2E1D00;
+}
+
+/* cyber: verde-azulado + rosa neon */
+body[data-genero="cyber"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #35C4C4, #0A6670, #04262B, #000000);
+    --bg: #04262B;
+    --bg-2: #000000;
+    --surface: #031A1E;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #0A6670;
+    --texto: #FFFFFF;
+    --texto-suave: #7EDDDD;
+    --destaque: #FF6FB5;
+    --destaque-texto: #04262B;
+}
+
+/* noite: índigo profundo + amarelo */
+body[data-genero="noite"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #7C83F0, #2F2F9E, #12123D, #000000);
+    --bg: #12123D;
+    --bg-2: #000000;
+    --surface: #0C0C2B;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #2F2F9E;
+    --texto: #FFFFFF;
+    --texto-suave: #A9AEF7;
+    --destaque: #FFC857;
+    --destaque-texto: #12123D;
+}
+
+/* aurora: menta → violeta + amarelo */
+body[data-genero="aurora"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #6EE7B7, #7C3AED, #1E1B4B, #000000);
+    --bg: #1E1B4B;
+    --bg-2: #000000;
+    --surface: #14123A;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #7C3AED;
+    --texto: #FFFFFF;
+    --texto-suave: #C4B5FD;
+    --destaque: #FDE047;
+    --destaque-texto: #1E1B4B;
+}
+
+/* esmeralda: esmeralda + coral */
+body[data-genero="esmeralda"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #34D399, #047857, #022C22, #000000);
+    --bg: #022C22;
+    --bg-2: #000000;
+    --surface: #031F18;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #047857;
+    --texto: #FFFFFF;
+    --texto-suave: #6EE7B7;
+    --destaque: #FB7185;
+    --destaque-texto: #022C22;
+}
+
+/* limao: verde-limão + lilás */
+body[data-genero="limao"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #BEF264, #4D7C0F, #1A2E05, #000000);
+    --bg: #1A2E05;
+    --bg-2: #000000;
+    --surface: #122004;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #4D7C0F;
+    --texto: #FFFFFF;
+    --texto-suave: #D9F99D;
+    --destaque: #F0ABFC;
+    --destaque-texto: #1A2E05;
+}
+
+/* rubi: vermelho rubi + dourado claro */
+body[data-genero="rubi"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #F87171, #B91C1C, #450A0A, #000000);
+    --bg: #450A0A;
+    --bg-2: #000000;
+    --surface: #2D0606;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #B91C1C;
+    --texto: #FFFFFF;
+    --texto-suave: #FCA5A5;
+    --destaque: #FDE68A;
+    --destaque-texto: #450A0A;
+}
+
+/* sangue: vermelho vivo + amarelo */
+body[data-genero="sangue"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #FF4D4D, #B00020, #3D0008, #000000);
+    --bg: #3D0008;
+    --bg-2: #000000;
+    --surface: #2A0006;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #B00020;
+    --texto: #FFFFFF;
+    --texto-suave: #FF8A8A;
+    --destaque: #FFE066;
+    --destaque-texto: #3D0008;
+}
+
+/* ==========================================================
+   TEMAS PUNK E RETRÔ-FUTURO
+   ========================================================== */
+
+/* cyberpunk: magenta neon + ciano neon */
+body[data-genero="cyberpunk"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #FF2A6D, #7A0BC0, #1A0536, #000000);
+    --bg: #1A0536;
+    --bg-2: #000000;
+    --surface: #0D0221;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #7A0BC0;
+    --texto: #FFFFFF;
+    --texto-suave: #FF7AA8;
+    --destaque: #05D9E8;
+    --destaque-texto: #0D0221;
+}
+
+/* steampunk: cobre + latão */
+body[data-genero="steampunk"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #C97B3A, #6B3A1A, #24120A, #000000);
+    --bg: #24120A;
+    --bg-2: #000000;
+    --surface: #190C06;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #6B3A1A;
+    --texto: #FFFFFF;
+    --texto-suave: #D9A777;
+    --destaque: #E3B04B;
+    --destaque-texto: #24120A;
+}
+
+/* dieselpunk: aço frio + laranja ferrugem */
+body[data-genero="dieselpunk"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #8A9BA8, #3C4A55, #14191D, #000000);
+    --bg: #14191D;
+    --bg-2: #000000;
+    --surface: #0D1114;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #3C4A55;
+    --texto: #FFFFFF;
+    --texto-suave: #AFBBC5;
+    --destaque: #FF6B2C;
+    --destaque-texto: #14191D;
+}
+
+/* solarpunk: sol + folha + verde profundo */
+body[data-genero="solarpunk"] {
+    --fundo: linear-gradient(135deg, #FFFFF0, #FFD23F, #3FAE5A, #0B4A3A, #00201A);
+    --bg: #0B4A3A;
+    --bg-2: #000000;
+    --surface: #07312A;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #3FAE5A;
+    --texto: #FFFFFF;
+    --texto-suave: #A8E6B8;
+    --destaque: #FFE14D;
+    --destaque-texto: #07312A;
+}
+
+/* atompunk: turquesa retrô + coral */
+body[data-genero="atompunk"] {
+    --fundo: linear-gradient(135deg, #FFF4E0, #3CC9C0, #1B6F7A, #0A2F3A, #000000);
+    --bg: #0A2F3A;
+    --bg-2: #000000;
+    --surface: #071F27;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #1B6F7A;
+    --texto: #FFFFFF;
+    --texto-suave: #8FE0DA;
+    --destaque: #FF6F59;
+    --destaque-texto: #0A2F3A;
+}
+
+/* biopunk: verde ácido + roxo orgânico */
+body[data-genero="biopunk"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #B6E63A, #3F7A12, #14290A, #000000);
+    --bg: #14290A;
+    --bg-2: #000000;
+    --surface: #0C1A06;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #3F7A12;
+    --texto: #FFFFFF;
+    --texto-suave: #CFEF7A;
+    --destaque: #D77BFF;
+    --destaque-texto: #14290A;
+}
+
+/* vaporwave: rosa + violeta + menta neon */
+body[data-genero="vaporwave"] {
+    --fundo: linear-gradient(135deg, #FFFFFF, #FF71CE, #7B2FF7, #1B0B4B, #000000);
+    --bg: #1B0B4B;
+    --bg-2: #000000;
+    --surface: #10072E;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #7B2FF7;
+    --texto: #FFFFFF;
+    --texto-suave: #FFA8E4;
+    --destaque: #05FFA1;
+    --destaque-texto: #10072E;
+}
+
+/* gotico: roxo sombrio + vermelho sangue */
+body[data-genero="gotico"] {
+    --fundo: linear-gradient(135deg, #F5F0FF, #8A5FBF, #3B1D5E, #14081F, #000000);
+    --bg: #14081F;
+    --bg-2: #000000;
+    --surface: #0C0414;
+    --card-fundo: rgba(0, 0, 0, 0.62);
+    --borda: #3B1D5E;
+    --texto: #FFFFFF;
+    --texto-suave: #C3A5EE;
+    --destaque: #FF3B5C;
+    --destaque-texto: #14081F;
+}
+
+/* Botões em <button> com o mesmo visual dos links */
+button.botao {
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.botao.secundario {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+.botao.secundario:hover {
+    background: var(--bg-2);
+    filter: none;
+}
+
+/* Página: mesmo número grande, agora editável */
+.contador {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+}
+
+input.numero {
+    width: 5ch;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 2px dashed transparent;
+    border-radius: 0;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+input.numero::-webkit-outer-spin-button,
+input.numero::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input.numero:hover,
+input.numero:focus {
+    outline: none;
+    border-bottom-color: var(--destaque);
+}
+
+.passo {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background: transparent;
+    color: var(--texto-suave);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.passo:hover {
+    color: var(--destaque);
+    border-color: var(--destaque);
+}
+
+.aviso {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--destaque);
+}
+
+/* Janela de edição */
+dialog {
+    width: min(92vw, 440px);
+    padding: 24px;
+    color: var(--texto);
+    background: var(--surface);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--destaque);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+dialog form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+dialog h2 {
+    margin-bottom: 4px;
+    color: var(--texto);
+}
+
+dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.8rem;
+    text-align: left;
+    color: var(--texto-suave);
+}
+
+dialog input,
+dialog select {
+    padding: 9px 10px;
+    font-size: 0.95rem;
+    color: var(--texto);
+    background: var(--bg);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+dialog input:focus,
+dialog select:focus {
+    outline: 2px solid var(--destaque);
+    outline-offset: 1px;
+}
+
+dialog .linha {
+    display: flex;
+    gap: 12px;
+}
+
+dialog .linha label {
+    flex: 1;
+}
+
+/* Leitor CBZ/CBR */
+#leitor {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    background: #121110;
+}
+
+.leitor-barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    color: #ECE8E1;
+    background: #1B1A19;
+    border-bottom: 1px solid #433F3B;
+}
+
+.leitor-barra .botao {
+    padding: 6px 12px;
+    color: var(--destaque-texto);
+}
+
+.leitor-barra .botao.secundario {
+    color: #ECE8E1;
+    border-color: #433F3B;
+}
+
+.leitor-barra span {
+    min-width: 80px;
+    font-size: 0.9rem;
+}
+
+.leitor-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: auto;
+}
+
+.leitor-area img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    cursor: pointer;
+    user-select: none;
+}
+
+.leitor-area.largura img {
+    width: 100%;
+    max-height: none;
+    height: auto;
+}
