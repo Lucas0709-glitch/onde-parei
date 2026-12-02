@@ -1,7 +1,6 @@
 __pycache__/
 .env
 *.zip
-*.png
 *.ps1
 *.bat
 selecao.js
