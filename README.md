@@ -4,7 +4,7 @@ Site simples para registrar **onde parei** em uma leitura: título, volume, pág
 
 Projeto pessoal, feito para resolver um problema real: nunca mais perder a página de onde parei.
 
-<!-- ![Tela do Onde Parei](prints/tela.png) -->
+![Tela do Onde Parei](prints/tela.png)
 
 ## ✨ Funcionalidades
 
